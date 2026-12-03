@@ -1,0 +1,2 @@
+import {selectPoints,initialPositions,assign,objSamples} from './core.mjs';
+self.onmessage=({data})=>{try{const a=performance.now(),raw=data.obj?objSamples(data.obj):data.raw;const points=selectPoints(raw,data.n,data.method,data.seed),seconds=(performance.now()-a)/1000,p=initialPositions(data.n,data.seed),t=assign(p,points);self.postMessage({p,t,seconds});}catch(e){self.postMessage({error:e.message});}};
